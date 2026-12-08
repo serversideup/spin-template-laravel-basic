@@ -4,7 +4,7 @@
 
 # Learn more about the Server Side Up PHP Docker Images at:
 # https://serversideup.net/open-source/docker-php/
-FROM serversideup/php:8.5-fpm-nginx-alpine AS base
+FROM serversideup/php:8.6-fpm-nginx-alpine AS base
 
 ## Uncomment if you need to install additional PHP extensions
 # USER root

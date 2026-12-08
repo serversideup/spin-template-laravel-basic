@@ -2,7 +2,7 @@
 
 # Capture Spin Variables
 SPIN_ACTION=${SPIN_ACTION:-"install"}
-SPIN_PHP_VERSION="${SPIN_PHP_VERSION:-8.5}"
+SPIN_PHP_VERSION="${SPIN_PHP_VERSION:-8.6}"
 SPIN_PHP_VARIATION="${SPIN_PHP_VARIATION:-fpm-nginx}"
 SPIN_PHP_DOCKER_INSTALLER_IMAGE="${SPIN_PHP_DOCKER_INSTALLER_IMAGE:-serversideup/php:${SPIN_PHP_VERSION}-cli}"
 SPIN_PHP_DOCKER_BASE_IMAGE="${SPIN_PHP_DOCKER_BASE_IMAGE:-serversideup/php:${SPIN_PHP_VERSION}-fpm-nginx-alpine}"
@@ -10,7 +10,7 @@ SPIN_PHP_DOCKER_BASE_IMAGE="${SPIN_PHP_DOCKER_BASE_IMAGE:-serversideup/php:${SPI
 # Set project variables
 spin_template_type="open-source"
 spin_database="sqlite"
-javascript_package_manager="yarn"
+javascript_package_manager="npm"
 php_dockerfile="Dockerfile"
 project_dir=${SPIN_PROJECT_DIRECTORY:-"$(pwd)/template"}
 template_src_dir=${SPIN_TEMPLATE_TEMPORARY_SRC_DIR:-"$(pwd)"}
@@ -365,12 +365,13 @@ select_javascript_package_manager() {
             esac
         done
     else
-        # For open-source, only yarn is available
-        javascript_package_manager="yarn"
+        # For open-source, only npm is available
+        javascript_package_manager="npm"
         clear
         echo "${BOLD}${YELLOW}Choose your JavaScript package manager:${RESET}"
-        echo -e "${BOLD}${BLUE}1) yarn${RESET}"
-        echo -e "${DIM}2) npm (Pro)${RESET}"
+        echo -e "${BOLD}${BLUE}1) npm${RESET}"
+        echo -e "${DIM}2) pnpm (Pro)${RESET}"
+        echo -e "${DIM}3) yarn (Pro)${RESET}"
         show_spin_pro_notice
         echo "Press ${BOLD}${BLUE}ENTER${RESET} to continue or skip."
 
